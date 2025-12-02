@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumière Festin | Haute Cuisine Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Lato', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+              display: ['Cinzel', 'serif'],
+            },
+            colors: {
+              gold: {
+                100: '#F9F1D8',
+                200: '#F0DEAA',
+                300: '#E6CB7D',
+                400: '#DBB853',
+                500: '#D4AF37', // Metallic Gold
+                600: '#AA8C2C',
+                700: '#806921',
+              },
+              deep: {
+                900: '#0A0F0D', // Rich Black/Green
+                800: '#141E1B',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0A0F0D;
+        color: #F9F1D8;
+      }
+      .gold-gradient {
+        background: linear-gradient(135deg, #D4AF37 0%, #F0DEAA 50%, #AA8C2C 100%);
+      }
+      .gold-text-gradient {
+        background: linear-gradient(135deg, #F0DEAA 0%, #D4AF37 50%, #AA8C2C 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      
+      /* Animations */
+      @keyframes fade-in {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      
+      @keyframes slide-up {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      .animate-slide-up {
+        animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0A0F0D;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #D4AF37;
+      }
+
+      /* PRINT STYLES FOR MAGAZINE PDF */
+      @media print {
+        @page {
+          margin: 0;
+          size: A4;
+        }
+        body {
+          background-color: white !important;
+          color: #1a1a1a !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        
+        /* Hide UI Elements */
+        .no-print, button, video, .fixed, .sticky, header, footer {
+          display: none !important;
+        }
+
+        /* Hero Image Adjustment */
+        .print-hero {
+          height: 40vh !important;
+          margin-bottom: 2cm !important;
+          page-break-after: avoid;
+        }
+        
+        /* Typography Reset */
+        h1, h2, h3, h4 {
+          color: #000 !important;
+          text-shadow: none !important;
+        }
+        p, li, span {
+          color: #333 !important;
+        }
+
+        /* Layout Adjustments */
+        .print-container {
+          position: static !important;
+          width: 100% !important;
+          height: auto !important;
+          overflow: visible !important;
+          background: white !important;
+          border: none !important;
+          box-shadow: none !important;
+          padding: 0 !important;
+        }
+        
+        .print-grid {
+          display: block !important;
+        }
+
+        .print-section {
+          margin-bottom: 1cm;
+          page-break-inside: avoid;
+        }
+
+        /* Branding Footer for Print */
+        .print-footer {
+          display: block !important;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          text-align: center;
+          font-family: 'Cinzel', serif;
+          font-size: 10px;
+          color: #666;
+          border-top: 1px solid #ddd;
+          padding: 10px;
+        }
+      }
+      .print-footer { display: none; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <div class="print-footer">Lumière Festin - Alta Gastronomia Digital | Gerado por IA</div>
+  </body>
+</html>
